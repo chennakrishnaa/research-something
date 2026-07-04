@@ -5,7 +5,7 @@
 mix, top builders/localities, tallest & largest, and a searchable/sortable table). Open in
 any browser; light/dark aware.
 **Last updated:** 2026-07-04
-**Coverage:** 201 highrise gated communities across 63 builders.
+**Coverage:** 237 highrise gated communities across 80 builders.
 
 ## Columns
 | Column | Meaning |
@@ -31,8 +31,8 @@ any browser; light/dark aware.
 - One row (`Phoenix Halcyon`) retains `NA` floors — no source published a confirmed count.
 
 ## Highlights
-- **Tallest:** SAS Crown, Kokapet (G+59) · Brigade Gateway/Neopolis, Kokapet (G+58) ·
-  Poulomi Palazzo, Kokapet (G+55) · My Home 99, Kokapet (G+53).
+- **Tallest:** The Cascades Neopolis, Kokapet (G+63) · CINQ by Raghava, Financial District (G+61) ·
+  SAS Crown, Kokapet (G+59) · Candeur Skyline, Puppalaguda & Brigade Gateway, Kokapet (G+58).
 - **Largest:** The Prestige City, Rajendra Nagar (4,647 units) · My Home Sayuk/Akrida, Tellapur
   (~3,780 each) · My Home Udyan/Vipina, Tellapur (~3,760/3,720).
 - **Hotspot localities:** Kokapet, Kukatpally, Nallagandla, Tellapur, Narsingi, Kondapur, Gachibowli.
