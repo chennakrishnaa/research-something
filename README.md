@@ -1,6 +1,9 @@
 # Hyderabad Highrise Gated Communities — Research Dataset
 
-**File:** `hyderabad_highrise_gated_communities.csv`
+**Data:** `hyderabad_highrise_gated_communities.csv`
+**Dashboard:** `dashboard.html` — self-contained interactive dashboard (KPI tiles, phase
+mix, top builders/localities, tallest & largest, and a searchable/sortable table). Open in
+any browser; light/dark aware.
 **Last updated:** 2026-07-04
 **Coverage:** 201 highrise gated communities across 63 builders.
 

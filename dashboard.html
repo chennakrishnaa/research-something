@@ -1,0 +1,476 @@
+<title>Hyderabad Highrise Gated Communities — Market Dashboard</title>
+<style>
+  :root {
+    --plane:#f6f8fa; --surface:#ffffff; --surface-2:#fbfcfd;
+    --ink:#0e1116; --ink-2:#535c68; --muted:#8b939e;
+    --hair:#e7eaef; --baseline:#ced4dc; --track:#eef1f5;
+    --accent:#2a78d6; --accent-ink:#1c5cab; --accent-soft:rgba(42,120,214,0.12);
+    --ph-rtm:#1baf7a; --ph-uc:#e59400; --ph-comp:#2a78d6; --ph-nl:#e0699a;
+    --shadow:0 1px 2px rgba(14,17,22,0.04), 0 8px 24px rgba(14,17,22,0.05);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plane:#0b0d11; --surface:#14171d; --surface-2:#161a21;
+      --ink:#f3f5f8; --ink-2:#a9b1bc; --muted:#7c848f;
+      --hair:#252a32; --baseline:#333a44; --track:#1e232b;
+      --accent:#3987e5; --accent-ink:#8fbcf2; --accent-soft:rgba(57,135,229,0.16);
+      --ph-rtm:#199e70; --ph-uc:#c98500; --ph-comp:#3987e5; --ph-nl:#d55181;
+      --shadow:0 1px 2px rgba(0,0,0,0.4), 0 10px 30px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --plane:#f6f8fa; --surface:#ffffff; --surface-2:#fbfcfd;
+    --ink:#0e1116; --ink-2:#535c68; --muted:#8b939e;
+    --hair:#e7eaef; --baseline:#ced4dc; --track:#eef1f5;
+    --accent:#2a78d6; --accent-ink:#1c5cab; --accent-soft:rgba(42,120,214,0.12);
+    --ph-rtm:#1baf7a; --ph-uc:#e59400; --ph-comp:#2a78d6; --ph-nl:#e0699a;
+    --shadow:0 1px 2px rgba(14,17,22,0.04), 0 8px 24px rgba(14,17,22,0.05);
+  }
+  :root[data-theme="dark"] {
+    --plane:#0b0d11; --surface:#14171d; --surface-2:#161a21;
+    --ink:#f3f5f8; --ink-2:#a9b1bc; --muted:#7c848f;
+    --hair:#252a32; --baseline:#333a44; --track:#1e232b;
+    --accent:#3987e5; --accent-ink:#8fbcf2; --accent-soft:rgba(57,135,229,0.16);
+    --ph-rtm:#199e70; --ph-uc:#c98500; --ph-comp:#3987e5; --ph-nl:#d55181;
+    --shadow:0 1px 2px rgba(0,0,0,0.4), 0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .tnum { font-variant-numeric:tabular-nums; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 22px 72px; }
+
+  /* Header */
+  header {
+    position:relative; overflow:hidden; background:var(--surface);
+    border-bottom:1px solid var(--hair);
+  }
+  .skyline { position:absolute; inset:auto 0 0 0; height:120px; width:100%;
+    opacity:.10; pointer-events:none; color:var(--accent); }
+  @media (prefers-color-scheme: dark){ .skyline{ opacity:.16; } }
+  :root[data-theme="dark"] .skyline{ opacity:.16; }
+  :root[data-theme="light"] .skyline{ opacity:.10; }
+  .head-inner { max-width:1180px; margin:0 auto; padding:26px 22px 30px;
+    position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+  .eyebrow { font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-ink); font-weight:650; margin-bottom:9px; }
+  h1 { margin:0; font-size:29px; line-height:1.12; letter-spacing:-0.02em;
+    font-weight:720; text-wrap:balance; max-width:20ch; }
+  .sub { margin:10px 0 0; color:var(--ink-2); font-size:14px; max-width:60ch; }
+  .toggle { flex:none; display:inline-flex; align-items:center; gap:7px;
+    background:var(--surface-2); border:1px solid var(--hair); color:var(--ink-2);
+    border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:600;
+    cursor:pointer; font-family:inherit; }
+  .toggle:hover { border-color:var(--baseline); color:var(--ink); }
+  .toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* Section scaffolding */
+  section { margin-top:30px; }
+  .sec-label { font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--muted); font-weight:650; margin:0 0 13px; }
+  .card { background:var(--surface); border:1px solid var(--hair);
+    border-radius:var(--radius); box-shadow:var(--shadow); }
+  .card-h { padding:16px 18px 0; }
+  .card-title { font-size:15px; font-weight:670; margin:0; letter-spacing:-0.01em; }
+  .card-note { font-size:12.5px; color:var(--muted); margin:3px 0 0; }
+
+  /* KPI tiles */
+  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+  .kpi { background:var(--surface); border:1px solid var(--hair); border-radius:var(--radius);
+    padding:16px 16px 15px; box-shadow:var(--shadow); position:relative; }
+  .kpi .k-label { font-size:11.5px; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--muted); font-weight:600; }
+  .kpi .k-val { font-size:30px; font-weight:720; letter-spacing:-0.02em; margin-top:8px; line-height:1; }
+  .kpi .k-foot { font-size:12px; color:var(--ink-2); margin-top:7px; }
+  .kpi .k-dot { width:8px; height:8px; border-radius:2px; display:inline-block; margin-right:5px; vertical-align:1px; }
+
+  /* Phase stacked bar */
+  .phasebar { display:flex; width:100%; height:34px; border-radius:9px; overflow:hidden;
+    gap:2px; background:var(--surface); }
+  .phaseseg { height:100%; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:12px; font-weight:650; min-width:2px; position:relative;
+    text-shadow:0 1px 2px rgba(0,0,0,.45); }
+  .phase-legend { display:flex; flex-wrap:wrap; gap:18px 26px; margin-top:16px; }
+  .pl-item { display:flex; align-items:center; gap:9px; }
+  .pl-sw { width:12px; height:12px; border-radius:3px; flex:none; }
+  .pl-name { font-size:13.5px; font-weight:600; }
+  .pl-meta { font-size:12.5px; color:var(--muted); }
+
+  /* Bar chart lists */
+  .charts2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .barlist { padding:14px 18px 18px; display:flex; flex-direction:column; gap:9px; }
+  .brow { display:grid; grid-template-columns:132px 1fr auto; align-items:center; gap:12px;
+    padding:2px 4px; border-radius:8px; cursor:default; }
+  .brow:hover { background:var(--accent-soft); }
+  .blabel { font-size:12.8px; color:var(--ink-2); white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; }
+  .btrack { height:12px; background:var(--track); border-radius:4px; overflow:hidden; }
+  .bfill { height:100%; background:var(--accent); border-radius:4px; min-width:3px;
+    transition:width .7s cubic-bezier(.22,.61,.36,1); }
+  .bval { font-size:12.8px; font-weight:650; color:var(--ink); min-width:34px; text-align:right; }
+  .bunit { font-size:11px; color:var(--muted); font-weight:500; }
+
+  /* Table */
+  .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px; }
+  .search { flex:1 1 240px; min-width:200px; position:relative; }
+  .search input { width:100%; padding:10px 12px 10px 34px; border-radius:10px;
+    border:1px solid var(--hair); background:var(--surface); color:var(--ink);
+    font-family:inherit; font-size:14px; }
+  .search input:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
+  .search svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border-radius:999px;
+    border:1px solid var(--hair); background:var(--surface); color:var(--ink-2);
+    font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .chip:hover { border-color:var(--baseline); }
+  .chip[aria-pressed="true"] { color:var(--ink); border-color:transparent;
+    background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+  .chip .c-dot { width:9px; height:9px; border-radius:3px; }
+  .chip:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  .tablecard { overflow:hidden; }
+  .tscroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:720px; }
+  thead th { position:sticky; top:0; background:var(--surface-2); z-index:1;
+    text-align:left; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--muted); font-weight:650; padding:12px 14px; border-bottom:1px solid var(--hair);
+    cursor:pointer; white-space:nowrap; user-select:none; }
+  thead th:hover { color:var(--ink-2); }
+  thead th.sorted { color:var(--accent-ink); }
+  th .arrow { opacity:.55; font-size:10px; margin-left:3px; }
+  th.right, td.right { text-align:right; }
+  tbody td { padding:11px 14px; border-bottom:1px solid var(--hair); vertical-align:middle; }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr:hover td { background:var(--accent-soft); }
+  .cname { font-weight:620; color:var(--ink); }
+  .cbuilder, .cloc { color:var(--ink-2); }
+  .csource { color:var(--muted); font-size:12px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:3px 9px 3px 8px;
+    border-radius:999px; font-size:11.5px; font-weight:600; white-space:nowrap;
+    background:var(--track); color:var(--ink); }
+  .pill .p-dot { width:7px; height:7px; border-radius:2px; flex:none; }
+  .count-note { font-size:12.5px; color:var(--muted); margin:0 0 0 auto; padding-left:8px; }
+
+  footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--hair);
+    font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--accent-ink); text-decoration:none; }
+
+  /* Tooltip */
+  #tip { position:fixed; pointer-events:none; z-index:50; opacity:0; transition:opacity .12s;
+    background:var(--ink); color:var(--plane); padding:7px 10px; border-radius:8px;
+    font-size:12px; font-weight:550; box-shadow:0 6px 20px rgba(0,0,0,.28); max-width:240px; }
+  #tip .t-sub { color:var(--muted); font-weight:500; }
+
+  @media (max-width:900px){
+    .kpis { grid-template-columns:repeat(3,1fr); }
+    .charts2 { grid-template-columns:1fr; }
+    h1 { font-size:25px; }
+  }
+  @media (max-width:560px){
+    .kpis { grid-template-columns:repeat(2,1fr); }
+    .brow { grid-template-columns:104px 1fr auto; }
+    .head-inner { flex-direction:column; }
+  }
+  @media (prefers-reduced-motion:reduce){ .bfill{ transition:none; } }
+</style>
+
+<header>
+  <svg class="skyline" preserveAspectRatio="none" viewBox="0 0 1200 120" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="20" y="52" width="34" height="68"/><rect x="60" y="30" width="26" height="90"/>
+      <rect x="92" y="66" width="30" height="54"/><rect x="128" y="14" width="22" height="106"/>
+      <rect x="156" y="48" width="34" height="72"/><rect x="196" y="72" width="26" height="48"/>
+      <rect x="228" y="38" width="30" height="82"/><rect x="264" y="8" width="20" height="112"/>
+      <rect x="290" y="58" width="34" height="62"/><rect x="330" y="42" width="26" height="78"/>
+      <rect x="362" y="70" width="30" height="50"/><rect x="398" y="24" width="22" height="96"/>
+      <rect x="426" y="54" width="36" height="66"/><rect x="468" y="34" width="26" height="86"/>
+      <rect x="500" y="64" width="30" height="56"/><rect x="536" y="2" width="20" height="118"/>
+      <rect x="562" y="46" width="34" height="74"/><rect x="602" y="68" width="26" height="52"/>
+      <rect x="634" y="30" width="30" height="90"/><rect x="670" y="56" width="22" height="64"/>
+      <rect x="698" y="40" width="36" height="80"/><rect x="740" y="66" width="26" height="54"/>
+      <rect x="772" y="18" width="30" height="102"/><rect x="808" y="50" width="22" height="70"/>
+      <rect x="836" y="62" width="34" height="58"/><rect x="876" y="36" width="26" height="84"/>
+      <rect x="908" y="70" width="30" height="50"/><rect x="944" y="10" width="22" height="110"/>
+      <rect x="972" y="52" width="36" height="68"/><rect x="1014" y="44" width="26" height="76"/>
+      <rect x="1046" y="66" width="30" height="54"/><rect x="1082" y="26" width="22" height="94"/>
+      <rect x="1110" y="56" width="34" height="64"/><rect x="1150" y="40" width="26" height="80"/>
+    </g>
+  </svg>
+  <div class="head-inner">
+    <div>
+      <div class="eyebrow">Residential Market Data · July 2026</div>
+      <h1>Hyderabad Highrise Gated Communities</h1>
+      <p class="sub">Every verified highrise (≈ G+8 and taller) gated apartment community across
+        the Greater Hyderabad market — locality, developer, height, construction phase and unit
+        count, cross-checked against builder sites and property portals.</p>
+    </div>
+    <button class="toggle" id="themeBtn" aria-label="Toggle light or dark theme">
+      <span id="themeIcon">◐</span><span id="themeTxt">Theme</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section aria-label="Key figures">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section>
+    <p class="sec-label">Construction phase — share of all communities</p>
+    <div class="card" style="padding:18px;">
+      <div class="phasebar" id="phasebar"></div>
+      <div class="phase-legend" id="phaseLegend"></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label">Who is building &amp; where</p>
+    <div class="charts2">
+      <div class="card">
+        <div class="card-h"><h3 class="card-title">Most active developers</h3>
+          <p class="card-note">By number of highrise communities</p></div>
+        <div class="barlist" id="builderChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3 class="card-title">Highrise hotspots</h3>
+          <p class="card-note">Communities by locality</p></div>
+        <div class="barlist" id="localityChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label">The vertical race</p>
+    <div class="charts2">
+      <div class="card">
+        <div class="card-h"><h3 class="card-title">Tallest towers</h3>
+          <p class="card-note">Floors (top of range where towers vary)</p></div>
+        <div class="barlist" id="tallestChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3 class="card-title">Largest communities</h3>
+          <p class="card-note">Total apartments in the project</p></div>
+        <div class="barlist" id="largestChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label">Full dataset — search, filter &amp; sort</p>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search community, builder or locality…" autocomplete="off">
+      </label>
+      <div class="chips" id="phaseChips"></div>
+      <p class="count-note" id="countNote"></p>
+    </div>
+    <div class="card tablecard">
+      <div class="tscroll">
+        <table>
+          <thead><tr id="theadRow"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong style="color:var(--ink-2)">201 communities · 63 builders.</strong>
+    Data compiled from official builder websites and property portals (99acres, SquareYards,
+    Housing, NoBroker, CommonFloor). Floor ranges (e.g. 42–46) denote multi-tower projects of
+    differing heights. Figures are best-available and may vary by source; one project
+    (Phoenix Halcyon) has no published floor count. Snapshot: July 2026.
+  </footer>
+</div>
+
+<div id="tip"></div>
+
+<script>
+const DATA = [{"name":"My Home Bhooja","locality":"Hitech City","builder":"My Home Constructions","floors":"36","phase":"Ready to Move","flats":"1544","source":"squareyards.com"},{"name":"My Home Avatar","locality":"Puppalaguda","builder":"My Home Constructions","floors":"31","phase":"Ready to Move","flats":"2800","source":"squareyards.com"},{"name":"My Home Apas","locality":"Kokapet","builder":"My Home Constructions","floors":"44","phase":"Under Construction","flats":"1338","source":"squareyards.com"},{"name":"My Home Vihanga","locality":"Gachibowli","builder":"My Home Constructions","floors":"17","phase":"Ready to Move","flats":"1996","source":"squareyards.com"},{"name":"My Home Krishe","locality":"Financial District","builder":"My Home Constructions","floors":"26","phase":"Ready to Move","flats":"650","source":"squareyards.com"},{"name":"My Home Mangala","locality":"Kondapur","builder":"My Home Constructions","floors":"15","phase":"Ready to Move","flats":"1879","source":"squareyards.com"},{"name":"My Home Tridasa","locality":"Tellapur","builder":"My Home Constructions","floors":"29","phase":"Ready to Move","flats":"2670","source":"squareyards.com"},{"name":"My Home Sayuk","locality":"Tellapur","builder":"My Home Constructions","floors":"39","phase":"Under Construction","flats":"3780","source":"myhomeconstructions.com"},{"name":"My Home Akrida","locality":"Tellapur","builder":"My Home Constructions","floors":"39","phase":"Under Construction","flats":"3780","source":"squareyards.com"},{"name":"My Home 99","locality":"Kokapet","builder":"My Home Constructions","floors":"53","phase":"Under Construction","flats":"99","source":"myhomeconstructions.com"},{"name":"My Home Navadweepa","locality":"Madhapur","builder":"My Home Constructions","floors":"10","phase":"Ready to Move","flats":"550","source":"squareyards.com"},{"name":"My Home Nishada","locality":"Kokapet","builder":"My Home Constructions","floors":"44","phase":"Under Construction","flats":"1398","source":"99acres.com"},{"name":"My Home Udyan","locality":"Tellapur","builder":"My Home Constructions","floors":"48","phase":"Under Construction","flats":"3766","source":"99acres.com"},{"name":"My Home Vipina","locality":"Tellapur","builder":"My Home Constructions","floors":"46","phase":"Under Construction","flats":"3720","source":"99acres.com"},{"name":"My Home Avali","locality":"Tellapur","builder":"My Home Constructions","floors":"46","phase":"Under Construction","flats":"744","source":"squareyards.com"},{"name":"My Home Tarkshya","locality":"Kokapet","builder":"My Home Constructions","floors":"32","phase":"Ready to Move","flats":"660","source":"squareyards.com"},{"name":"SMR Vinay Iconia","locality":"Kondapur","builder":"SMR Builders","floors":"20-35","phase":"Under Construction","flats":"2500","source":"smrholdings.in"},{"name":"SMR Vinay Harmony County","locality":"Appa Junction","builder":"SMR Builders","floors":"12","phase":"Ready to Move","flats":"406","source":"99acres.com"},{"name":"SMR Vinay Fountainhead","locality":"Hafeezpet","builder":"SMR Builders","floors":"19","phase":"Ready to Move","flats":"969","source":"squareyards.com"},{"name":"Ramky One Galaxia","locality":"Nallagandla","builder":"Ramky Group","floors":"14","phase":"Ready to Move","flats":"326","source":"99acres.com"},{"name":"Ramky Towers","locality":"Gachibowli","builder":"Ramky Group","floors":"19","phase":"Completed","flats":"600","source":"99acres.com"},{"name":"Ramky One Marvel","locality":"Kukatpally","builder":"Ramky Group","floors":"5","phase":"Ready to Move","flats":"326","source":"99acres.com"},{"name":"Ramky One Odyssey","locality":"Kokapet","builder":"Ramky Group","floors":"36","phase":"Under Construction","flats":"783","source":"99acres.com"},{"name":"Lansum Etania","locality":"Nanakramguda","builder":"Lansum Properties","floors":"20","phase":"Ready to Move","flats":"552","source":"squareyards.com"},{"name":"Lansum El Dorado","locality":"Narsingi","builder":"Lansum Properties","floors":"40","phase":"Under Construction","flats":"873","source":"squareyards.com"},{"name":"Vasavi Sri Nilayam","locality":"LB Nagar","builder":"Vasavi Group","floors":"9","phase":"Ready to Move","flats":"773","source":"squareyards.com"},{"name":"Vasavi Skyla","locality":"Hitech City","builder":"Vasavi Group","floors":"32","phase":"Under Construction","flats":"685","source":"squareyards.com"},{"name":"Vasavi Signature","locality":"Kukatpally","builder":"Vasavi Group","floors":"11","phase":"Ready to Move","flats":"164","source":"squareyards.com"},{"name":"Vasavi GP Trends","locality":"Nanakramguda","builder":"Vasavi Group","floors":"24","phase":"Ready to Move","flats":"321","source":"squareyards.com"},{"name":"Cybercity Marina Skies","locality":"Hitech City","builder":"Cybercity Builders","floors":"31","phase":"Ready to Move","flats":"1240","source":"squareyards.com"},{"name":"Cybercity Rainbow Vistas","locality":"Hitech City","builder":"Cybercity Builders","floors":"20","phase":"Ready to Move","flats":"2585","source":"rvrg.in"},{"name":"Prestige High Fields","locality":"Nanakramguda","builder":"Prestige Group","floors":"33","phase":"Ready to Move","flats":"2240","source":"99acres.com"},{"name":"The Prestige City","locality":"Rajendra Nagar","builder":"Prestige Group","floors":"42","phase":"Under Construction","flats":"4647","source":"squareyards.com"},{"name":"Prestige Clairemont","locality":"Kokapet","builder":"Prestige Group","floors":"39","phase":"Under Construction","flats":"928","source":"prestigeconstructions.com"},{"name":"Rajapushpa Atria","locality":"Kokapet","builder":"Rajapushpa Properties","floors":"15","phase":"Ready to Move","flats":"1103","source":"rajapushpa.in"},{"name":"Rajapushpa Provincia","locality":"Narsingi","builder":"Rajapushpa Properties","floors":"39","phase":"Under Construction","flats":"3498","source":"squareyards.com"},{"name":"Rajapushpa Regalia","locality":"Kokapet","builder":"Rajapushpa Properties","floors":"19","phase":"Ready to Move","flats":"491","source":"99acres.com"},{"name":"Rajapushpa Pristinia","locality":"Kokapet","builder":"Rajapushpa Properties","floors":"38-42","phase":"Under Construction","flats":"1782","source":"rajapushpa.in"},{"name":"Rajapushpa Eterna","locality":"Nanakramguda","builder":"Rajapushpa Properties","floors":"13-15","phase":"Ready to Move","flats":"290","source":"squareyards.com"},{"name":"Sattva Lakeridge","locality":"Kokapet","builder":"Sattva Group","floors":"37","phase":"Under Construction","flats":"897","source":"squareyards.com"},{"name":"Aparna Sarovar","locality":"Nallagandla","builder":"Aparna Constructions","floors":"19","phase":"Ready to Move","flats":"1120","source":"squareyards.com"},{"name":"Aparna Sarovar Zenith","locality":"Nallagandla","builder":"Aparna Constructions","floors":"24","phase":"Ready to Move","flats":"2475","source":"squareyards.com"},{"name":"Aparna Sarovar Grande","locality":"Nallagandla","builder":"Aparna Constructions","floors":"18","phase":"Ready to Move","flats":"720","source":"squareyards.com"},{"name":"Aparna Cyberzon","locality":"Nallagandla","builder":"Aparna Constructions","floors":"10","phase":"Ready to Move","flats":"1530","source":"squareyards.com"},{"name":"Aparna Cyber Life","locality":"Nallagandla","builder":"Aparna Constructions","floors":"14","phase":"Ready to Move","flats":"903","source":"squareyards.com"},{"name":"Aparna Luxor Park","locality":"Kondapur","builder":"Aparna Constructions","floors":"39","phase":"Ready to Move","flats":"421","source":"99acres.com"},{"name":"Aparna One","locality":"Shaikpet","builder":"Aparna Constructions","floors":"35","phase":"Ready to Move","flats":"464","source":"squareyards.com"},{"name":"Aparna Serene Park","locality":"Kondapur","builder":"Aparna Constructions","floors":"20","phase":"Ready to Move","flats":"1680","source":"squareyards.com"},{"name":"Aparna Kanopy Marigold","locality":"Kompally","builder":"Aparna Constructions","floors":"15","phase":"Ready to Move","flats":"1320","source":"squareyards.com"},{"name":"Aparna Kanopy Yellow Bells","locality":"Gundlapochampalli","builder":"Aparna Constructions","floors":"15","phase":"Under Construction","flats":"480","source":"aparnaconstructions.com"},{"name":"Aparna HillPark Silver Oaks","locality":"Chandanagar","builder":"Aparna Constructions","floors":"14","phase":"Ready to Move","flats":"606","source":"squareyards.com"},{"name":"Aparna HillPark Avenues","locality":"Chandanagar","builder":"Aparna Constructions","floors":"13","phase":"Ready to Move","flats":"647","source":"99acres.com"},{"name":"Aparna HillPark Lake Breeze","locality":"Chandanagar","builder":"Aparna Constructions","floors":"13","phase":"Ready to Move","flats":"943","source":"squareyards.com"},{"name":"Vertex Panache","locality":"Kokapet","builder":"Vertex Homes","floors":"12","phase":"Completed","flats":"521","source":"vertexhomes.com"},{"name":"Vertex Sadguru Krupa","locality":"Kukatpally","builder":"Vertex Homes","floors":"9","phase":"Completed","flats":"396","source":"vertexhomes.com"},{"name":"Vertex Pleasant","locality":"Kukatpally","builder":"Vertex Homes","floors":"6","phase":"Ready to Move","flats":"270","source":"vertexhomes.com"},{"name":"Sri Aditya Athena","locality":"Shaikpet","builder":"Sri Aditya Homes","floors":"15","phase":"Ready to Move","flats":"522","source":"squareyards.com"},{"name":"Honer Aquantis","locality":"Gopanpally","builder":"Honer Homes","floors":"30","phase":"Ready to Move","flats":"1216","source":"honerhomes.com"},{"name":"Honer Vivantis","locality":"Gopanpally","builder":"Honer Homes","floors":"12","phase":"Ready to Move","flats":"760","source":"squareyards.com"},{"name":"Candeur Crescent","locality":"Gachibowli","builder":"Candeur Constructions","floors":"50","phase":"Ready to Move","flats":"1230","source":"99acres.com"},{"name":"Candeur 40","locality":"Miyapur","builder":"Candeur Constructions","floors":"40","phase":"Ready to Move","flats":"959","source":"squareyards.com"},{"name":"Candeur Twins","locality":"Miyapur","builder":"Candeur Constructions","floors":"47","phase":"Under Construction","flats":"742","source":"squareyards.com"},{"name":"Incor One City","locality":"Kukatpally","builder":"Incor Group","floors":"33","phase":"Ready to Move","flats":"1361","source":"squareyards.com"},{"name":"Incor PBEL City","locality":"Appa Junction","builder":"Incor Group","floors":"20","phase":"Ready to Move","flats":"1065","source":"99acres.com"},{"name":"Poulomi Palazzo","locality":"Kokapet","builder":"Poulomi Estates","floors":"55","phase":"Under Construction","flats":"145","source":"squareyards.com"},{"name":"Poulomi Avante","locality":"Kokapet","builder":"Poulomi Estates","floors":"22","phase":"Under Construction","flats":"477","source":"squareyards.com"},{"name":"Ashoka Lake Side","locality":"Manikonda","builder":"Ashoka Builders","floors":"9","phase":"Ready to Move","flats":"367","source":"squareyards.com"},{"name":"Ashoka Liviano","locality":"Nanakramguda","builder":"Ashoka Builders","floors":"15","phase":"Ready to Move","flats":"182","source":"squareyards.com"},{"name":"Vaishnavi Oasis","locality":"Bandlaguda Jagir","builder":"Vaishnavi Infracon","floors":"8","phase":"Ready to Move","flats":"336","source":"squareyards.com"},{"name":"Sumadhura Acropolis","locality":"Financial District","builder":"Sumadhura Group","floors":"30-32","phase":"Ready to Move","flats":"564","source":"squareyards.com"},{"name":"Sumadhura Horizon","locality":"Kondapur","builder":"Sumadhura Group","floors":"18","phase":"Ready to Move","flats":"486","source":"squareyards.com"},{"name":"DSR Fortune Prime","locality":"Madhapur","builder":"DSR Infrastructure","floors":"15","phase":"Ready to Move","flats":"298","source":"dsrinfra.com"},{"name":"DSR Reganti","locality":"Madhapur","builder":"DSR Infrastructure","floors":"15","phase":"Ready to Move","flats":"90","source":"99acres.com"},{"name":"Anvita Ivana","locality":"Kollur","builder":"Anvita Group","floors":"35","phase":"Under Construction","flats":"1812","source":"squareyards.com"},{"name":"Fortune Suraj Bhan Grande","locality":"Kokapet","builder":"Sri Sreenivasa","floors":"45","phase":"Under Construction","flats":"1350","source":"srisreenivasa.com"},{"name":"The Marquise","locality":"Kokapet","builder":"Sri Sreenivasa","floors":"42-46","phase":"Under Construction","flats":"295","source":"99acres.com"},{"name":"Fortune Waterfront","locality":"Kukatpally","builder":"Sri Sreenivasa","floors":"22","phase":"Under Construction","flats":"262","source":"srisreenivasa.com"},{"name":"Fortune Sonthalia Sky Villas","locality":"Kokapet","builder":"Sri Sreenivasa","floors":"28","phase":"Under Construction","flats":"232","source":"99acres.com"},{"name":"Sri Fortune Towers","locality":"Madhapur","builder":"Sri Sreenivasa","floors":"16","phase":"Ready to Move","flats":"256","source":"squareyards.com"},{"name":"Sri Fortune One","locality":"Banjara Hills","builder":"Sri Sreenivasa","floors":"10","phase":"Ready to Move","flats":"174","source":"squareyards.com"},{"name":"Jayabheri Orange County","locality":"Gachibowli","builder":"Jayabheri Group","floors":"14","phase":"Ready to Move","flats":"276","source":"squareyards.com"},{"name":"Jayabheri The Peak","locality":"Narsingi","builder":"Jayabheri Group","floors":"29","phase":"Ready to Move","flats":"144","source":"99acres.com"},{"name":"Jayabheri Elevate","locality":"Kondapur","builder":"Jayabheri Group / Trendset","floors":"20","phase":"Ready to Move","flats":"526","source":"trendsetjayabheri.com"},{"name":"Jayabheri Silicon County","locality":"Kothaguda","builder":"Jayabheri Group","floors":"18","phase":"Completed","flats":"162","source":"jayabherigroup.com"},{"name":"Godrej Regal Pavilion","locality":"Gaganpahad","builder":"Godrej Properties","floors":"33","phase":"New Launch/Pre-launch","flats":"2000","source":"squareyards.com"},{"name":"Godrej Madison Avenue","locality":"Kokapet","builder":"Godrej Properties","floors":"50","phase":"Under Construction","flats":"456","source":"squareyards.com"},{"name":"Trendset Winz","locality":"Nanakramguda","builder":"Trendset Builders","floors":"10","phase":"Ready to Move","flats":"280","source":"squareyards.com"},{"name":"ASBL Spectra","locality":"Financial District","builder":"ASBL","floors":"39","phase":"Under Construction","flats":"1182","source":"squareyards.com"},{"name":"ASBL Springs","locality":"Pocharam","builder":"ASBL","floors":"14","phase":"Under Construction","flats":"478","source":"squareyards.com"},{"name":"ASBL Loft","locality":"Financial District","builder":"ASBL","floors":"45","phase":"Under Construction","flats":"180","source":"squareyards.com"},{"name":"ASBL Landmark","locality":"Kukatpally","builder":"ASBL","floors":"20","phase":"Under Construction","flats":"676","source":"squareyards.com"},{"name":"ASBL Lakeside","locality":"Khajaguda","builder":"ASBL","floors":"9","phase":"Ready to Move","flats":"367","source":"squareyards.com"},{"name":"ASBL Spire","locality":"Kokapet","builder":"ASBL","floors":"36","phase":"Ready to Move","flats":"393","source":"squareyards.com"},{"name":"ASBL Broadway","locality":"Financial District","builder":"ASBL","floors":"50","phase":"New Launch/Pre-launch","flats":"885","source":"asblbroadway.com"},{"name":"ASBL RTC X Roads","locality":"RTC X Roads","builder":"ASBL","floors":"50","phase":"New Launch/Pre-launch","flats":"1500","source":"asblrtcxroads.com"},{"name":"Auro Kohinoor","locality":"Hitech City","builder":"Auro Realty","floors":"41","phase":"Under Construction","flats":"776","source":"aurorealty.com"},{"name":"Auro The Regent","locality":"Kondapur","builder":"Auro Realty","floors":"39","phase":"Under Construction","flats":"1400","source":"aurorealty.com"},{"name":"Auro The Pearl","locality":"Hitech City","builder":"Auro Realty","floors":"27-33","phase":"Under Construction","flats":"414","source":"aurorealty.com"},{"name":"Auro Sapphire","locality":"Kondapur","builder":"Auro Realty","floors":"47","phase":"New Launch/Pre-launch","flats":"1300","source":"aurosapphire.in"},{"name":"EIPL Cornerstone","locality":"Puppalaguda","builder":"EIPL","floors":"14","phase":"Ready to Move","flats":"989","source":"eiplgroup.com"},{"name":"EIPL The Tamarind","locality":"Alkapur Township","builder":"EIPL","floors":"14","phase":"Under Construction","flats":"359","source":"eiplgroup.com"},{"name":"EIPL Apila","locality":"Gandipet","builder":"EIPL","floors":"9","phase":"Ready to Move","flats":"470","source":"eiplgroup.com"},{"name":"Raintree Park","locality":"Kukatpally","builder":"IJM (India) Infrastructure Limited","floors":"5-11","phase":"Completed","flats":"2282","source":"ijmprop.com"},{"name":"Praneeth Pranav Jaitra","locality":"Hydernagar","builder":"Praneeth Group","floors":"14","phase":"Under Construction","flats":"576","source":"squareyards.com"},{"name":"Praneeth Pranav Solitaire","locality":"Bachupally","builder":"Praneeth Group","floors":"14","phase":"Under Construction","flats":"668","source":"99acres.com"},{"name":"Praneeth Pranav Ixora","locality":"Kukatpally","builder":"Praneeth Group","floors":"37","phase":"Under Construction","flats":"1504","source":"praneeth.com"},{"name":"Modi Elegance","locality":"Gajularamaram","builder":"Modi Builders","floors":"9","phase":"Under Construction","flats":"777","source":"squareyards.com"},{"name":"Modi Emerald Heights","locality":"Pocharam","builder":"Modi Builders","floors":"7","phase":"Ready to Move","flats":"895","source":"squareyards.com"},{"name":"Alekhya Rise","locality":"Kokapet","builder":"Alekhya Homes","floors":"32","phase":"Under Construction","flats":"512","source":"99acres.com"},{"name":"Sri Aditya Vantage","locality":"Narsingi","builder":"Sri Aditya Homes","floors":"38","phase":"Under Construction","flats":"338","source":"squareyards.com"},{"name":"Aditya Empress Towers","locality":"Shaikpet","builder":"Sri Aditya Homes","floors":"22-30","phase":"Ready to Move","flats":"925","source":"99acres.com"},{"name":"Sanali The Edge","locality":"Kokapet","builder":"Sanali Group","floors":"40","phase":"Under Construction","flats":"1680","source":"sanali.com"},{"name":"Sanali Lakeview Terraces","locality":"Somajiguda","builder":"Sanali Group","floors":"16","phase":"Under Construction","flats":"90","source":"squareyards.com"},{"name":"Sanali Tranquility","locality":"Gundlapochampalli","builder":"Sanali Group","floors":"40","phase":"Ready to Move","flats":"1464","source":"squareyards.com"},{"name":"Giridhari Happiness Hub","locality":"Gandipet","builder":"Giridhari Homes","floors":"23","phase":"Ready to Move","flats":"567","source":"squareyards.com"},{"name":"Giridhari Rajakshetra","locality":"Kismatpur","builder":"Giridhari Homes","floors":"14","phase":"Ready to Move","flats":"118","source":"squareyards.com"},{"name":"Giridhari Vue","locality":"Kismatpur","builder":"Giridhari Homes","floors":"10-13","phase":"Ready to Move","flats":"396","source":"99acres.com"},{"name":"Giridhari 24 Carat","locality":"Kismatpur","builder":"Giridhari Homes","floors":"12","phase":"Under Construction","flats":"120","source":"squareyards.com"},{"name":"Muppa's Melody","locality":"Tellapur","builder":"Muppa Projects","floors":"17","phase":"Ready to Move","flats":"1054","source":"squareyards.com"},{"name":"Muppa Alankrita","locality":"Narsingi","builder":"Muppa Projects","floors":"9","phase":"Ready to Move","flats":"200","source":"commonfloor.com"},{"name":"Muppa Akshaja Crown","locality":"Narsingi","builder":"Muppa Projects","floors":"9","phase":"Ready to Move","flats":"76","source":"commonfloor.com"},{"name":"Muppa Akshaja Insignia","locality":"Narsingi","builder":"Muppa Projects","floors":"8","phase":"Under Construction","flats":"112","source":"commonfloor.com"},{"name":"Meenakshi Sky Lounge","locality":"Kothaguda","builder":"Meenakshi Group","floors":"18","phase":"Ready to Move","flats":"432","source":"squareyards.com"},{"name":"Meenakshi Trident Towers","locality":"Gachibowli","builder":"Meenakshi Group","floors":"18","phase":"Ready to Move","flats":"125","source":"squareyards.com"},{"name":"Elan by Meenakshi","locality":"Kokapet","builder":"Meenakshi Group","floors":"45","phase":"Under Construction","flats":"270","source":"squareyards.com"},{"name":"Meenakshi Elysia","locality":"Abids","builder":"Meenakshi Group","floors":"40","phase":"Under Construction","flats":"132","source":"squareyards.com"},{"name":"Radhey Skye","locality":"Kollur","builder":"Radhey Constructions","floors":"23","phase":"Under Construction","flats":"1419","source":"squareyards.com"},{"name":"Manbhum Around The Grove","locality":"Kondapur","builder":"Manbhum","floors":"10","phase":"Ready to Move","flats":"202","source":"squareyards.com"},{"name":"Manbhum A Grove By The Lake","locality":"Kukatpally","builder":"Manbhum","floors":"14","phase":"Under Construction","flats":"288","source":"squareyards.com"},{"name":"Manbhum Yuwa","locality":"Kukatpally","builder":"Manbhum","floors":"10","phase":"Under Construction","flats":"88","source":"squareyards.com"},{"name":"Manbhum Hometree","locality":"Jeedimetla","builder":"Manbhum","floors":"8","phase":"Under Construction","flats":"196","source":"squareyards.com"},{"name":"Brigade Gateway (Neopolis)","locality":"Kokapet","builder":"Brigade Group","floors":"58","phase":"Under Construction","flats":"594","source":"brigadegroup.com"},{"name":"Brigade Citadel","locality":"Moti Nagar","builder":"Brigade Group","floors":"16","phase":"Ready to Move","flats":"1334","source":"brigadegroup.com"},{"name":"Phoenix Golf Edge","locality":"Gachibowli","builder":"Phoenix Group","floors":"30","phase":"Ready to Move","flats":"487","source":"squareyards.com"},{"name":"Phoenix Halcyon","locality":"Jubilee Hills","builder":"Phoenix Group","floors":"NA","phase":"Under Construction","flats":"156","source":"squareyards.com"},{"name":"Aliens Space Station 1","locality":"Tellapur","builder":"Aliens Group","floors":"30","phase":"Under Construction","flats":"2182","source":"aliensgroup.in"},{"name":"Legend Harmony","locality":"Nallagandla","builder":"Legend Estates","floors":"20","phase":"Ready to Move","flats":"594","source":"squareyards.com"},{"name":"Legend Coconut Grove","locality":"Miyapur","builder":"Legend Estates","floors":"10","phase":"Ready to Move","flats":"720","source":"squareyards.com"},{"name":"Vamsiram West Wood","locality":"Tolichowki","builder":"Vamsiram Builders","floors":"9","phase":"Ready to Move","flats":"134","source":"squareyards.com"},{"name":"Vamsiram Manhattan","locality":"Khajaguda","builder":"Vamsiram Builders","floors":"47","phase":"Under Construction","flats":"968","source":"bigestate.io"},{"name":"Vamsiram Newmark","locality":"Narsingi","builder":"Vamsiram Builders","floors":"35","phase":"Under Construction","flats":"272","source":"99acres.com"},{"name":"Vamsiram The Niche","locality":"Shaikpet","builder":"Vamsiram Builders","floors":"10","phase":"Under Construction","flats":"96","source":"squareyards.com"},{"name":"Aparna Sunstone","locality":"Gopanpally","builder":"Aparna Constructions","floors":"44","phase":"Under Construction","flats":"3213","source":"aparnaconstructions.com"},{"name":"Aparna Sarovar Zicon","locality":"Nallagandla","builder":"Aparna Constructions","floors":"26","phase":"Under Construction","flats":"3024","source":"proplocators.com"},{"name":"Aparna Cyber Commune","locality":"Nallagandla","builder":"Aparna Constructions","floors":"10","phase":"Ready to Move","flats":"730","source":"99acres.com"},{"name":"Aparna Zenon","locality":"Puppalaguda","builder":"Aparna Constructions","floors":"33","phase":"Under Construction","flats":"3664","source":"aparnaconstructions.com"},{"name":"Aparna Synergy","locality":"Gandi Maisamma","builder":"Aparna Constructions","floors":"15","phase":"Under Construction","flats":"3345","source":"squareyards.com"},{"name":"Sumadhura Palais Royale","locality":"Financial District","builder":"Sumadhura Group","floors":"52","phase":"Under Construction","flats":"523","source":"squareyards.com"},{"name":"SAS Crown","locality":"Kokapet","builder":"SAS Infra Developers","floors":"59","phase":"Under Construction","flats":"250","source":"sasinfra.com"},{"name":"Northstar District 1","locality":"Financial District","builder":"Northstar Homes","floors":"15-16","phase":"Completed","flats":"149","source":"northstarhomes.in"},{"name":"Northstar SP Palacio","locality":"Abids","builder":"Northstar Homes","floors":"16","phase":"Under Construction","flats":"150","source":"northstarhomes.in"},{"name":"Bhavya Tulasivanam Avani","locality":"Kukatpally","builder":"Bhavya Constructions","floors":"33","phase":"Under Construction","flats":"2489","source":"squareyards.com"},{"name":"Bhavya Tulasivanam Aarna","locality":"Kukatpally","builder":"Bhavya Constructions","floors":"10","phase":"Under Construction","flats":"312","source":"bhavyaconstructions.com"},{"name":"Bhavya Tulasi Vanam","locality":"Kukatpally","builder":"Bhavya Constructions","floors":"15","phase":"Completed","flats":"939","source":"squareyards.com"},{"name":"Bhavya Srinivasam","locality":"Kukatpally","builder":"Bhavya Constructions","floors":"10","phase":"Completed","flats":"93","source":"squareyards.com"},{"name":"Bhavya Anandam","locality":"Nizampet","builder":"Bhavya Constructions","floors":"23","phase":"Completed","flats":"528","source":"squareyards.com"},{"name":"Mantri Celestia","locality":"Gachibowli","builder":"Mantri Developers","floors":"24","phase":"Ready to Move","flats":"1152","source":"squareyards.com"},{"name":"Emaar Boulder Hills","locality":"Gachibowli","builder":"Emaar India","floors":"12","phase":"Ready to Move","flats":"800","source":"houssed.com"},{"name":"Shanta Sriram Pinnacle","locality":"Ameerpet","builder":"Shanta Sriram Constructions","floors":"14","phase":"Ready to Move","flats":"71","source":"99acres.com"},{"name":"Shanta Sriram The Bodhivriksha","locality":"Appa Junction","builder":"Shanta Sriram Constructions","floors":"8","phase":"Under Construction","flats":"776","source":"99acres.com"},{"name":"Shanta Sriram Kalpavriksha","locality":"Bahadurpally","builder":"Shanta Sriram Constructions","floors":"8","phase":"Under Construction","flats":"1408","source":"shantasriram.com"},{"name":"Mahaveer Crystal Garden","locality":"Attapur","builder":"Mahaveer Constructions","floors":"35","phase":"Under Construction","flats":"782","source":"mahaveerconstructions.com"},{"name":"Hallmark Sunnyside","locality":"Manchirevula","builder":"Hallmark Builders","floors":"9","phase":"Ready to Move","flats":"499","source":"squareyards.com"},{"name":"Hallmark Vicinia","locality":"Narsingi","builder":"Hallmark Builders","floors":"12","phase":"Ready to Move","flats":"434","source":"99acres.com"},{"name":"Hallmark Skyrena","locality":"Narsingi","builder":"Hallmark Builders","floors":"14","phase":"Ready to Move","flats":"678","source":"squareyards.com"},{"name":"Hallmark Treasor","locality":"Kokapet","builder":"Hallmark Builders","floors":"29-30","phase":"Ready to Move","flats":"526","source":"99acres.com"},{"name":"Hallmark Altus","locality":"Kondapur","builder":"Hallmark Builders","floors":"50","phase":"Under Construction","flats":"490","source":"hallmarkbuilders.in"},{"name":"Hallmark Pinnacle","locality":"Kollur","builder":"Hallmark Builders","floors":"14","phase":"Under Construction","flats":"798","source":"99acres.com"},{"name":"The Botanika","locality":"Gachibowli","builder":"Koncept Ambience","floors":"22","phase":"Ready to Move","flats":"350","source":"99acres.com"},{"name":"SuchirIndia The Tales of Greek","locality":"Shamshabad","builder":"SuchirIndia","floors":"10","phase":"Ready to Move","flats":"329","source":"99acres.com"},{"name":"Rajapushpa The Retreat","locality":"Kokapet","builder":"Rajapushpa Properties","floors":"13","phase":"Ready to Move","flats":"130","source":"squareyards.com"},{"name":"Cybercity Oriana","locality":"Moosapet","builder":"Cybercity Builders","floors":"26","phase":"Under Construction","flats":"849","source":"squareyards.com"},{"name":"Cybercity Westbrook","locality":"Kokapet","builder":"Cybercity Builders","floors":"35","phase":"Under Construction","flats":"1102","source":"cybercity.in"},{"name":"Cybercity Stone Ridge","locality":"Moosapet","builder":"Cybercity Builders","floors":"25-27","phase":"New Launch/Pre-launch","flats":"1424","source":"squareyards.com"},{"name":"Cybercity Trevita","locality":"Kothaguda","builder":"Cybercity Builders","floors":"19","phase":"Under Construction","flats":"438","source":"squareyards.com"},{"name":"Sattva Lago","locality":"Kokapet","builder":"Salarpuria Sattva","floors":"47","phase":"New Launch/Pre-launch","flats":"693","source":"sattvalago.net"},{"name":"Sattva Magnus","locality":"Shaikpet","builder":"Salarpuria Sattva","floors":"24","phase":"Under Construction","flats":"506","source":"sattvagroup.com"},{"name":"Salarpuria Sattva Necklace Pride","locality":"Kavadiguda","builder":"Salarpuria Sattva","floors":"14","phase":"Ready to Move","flats":"430","source":"99acres.com"},{"name":"Sumadhura The Olympus","locality":"Nanakramguda","builder":"Sumadhura Group","floors":"44","phase":"Under Construction","flats":"854","source":"squareyards.com"},{"name":"Sumadhura Gardens By The Brook","locality":"Shamshabad","builder":"Sumadhura Group","floors":"14","phase":"Under Construction","flats":"908","source":"squareyards.com"},{"name":"Ramky One Astra","locality":"Kokapet","builder":"Ramky Group","floors":"15","phase":"Under Construction","flats":"292","source":"squareyards.com"},{"name":"Ramky One Orion","locality":"Pocharam","builder":"Ramky Group","floors":"16","phase":"Under Construction","flats":"1144","source":"99acres.com"},{"name":"Ramky One Orbit","locality":"Nallagandla","builder":"Ramky Group","floors":"11-14","phase":"Under Construction","flats":"518","source":"squareyards.com"},{"name":"Ramky One Symphony","locality":"Patancheru","builder":"Ramky Group","floors":"14","phase":"Ready to Move","flats":"1592","source":"99acres.com"},{"name":"Ramky One Harmony","locality":"Pragathi Nagar","builder":"Ramky Group","floors":"9","phase":"Ready to Move","flats":"803","source":"99acres.com"},{"name":"Ramky One Kosmos","locality":"Nallagandla","builder":"Ramky Group","floors":"14","phase":"Ready to Move","flats":"446","source":"squareyards.com"},{"name":"Ramky One Genext","locality":"Uppal","builder":"Ramky Group","floors":"14","phase":"Under Construction","flats":"596","source":"squareyards.com"},{"name":"Ramky Towers Elite","locality":"Gachibowli","builder":"Ramky Group","floors":"20","phase":"Ready to Move","flats":"78","source":"commonfloor.com"},{"name":"Poulomi 90","locality":"Kokapet","builder":"Poulomi Estates","floors":"15","phase":"Ready to Move","flats":"90","source":"squareyards.com"},{"name":"Poulomi Indus Crest","locality":"Tellapur","builder":"Poulomi Estates","floors":"28","phase":"Ready to Move","flats":"480","source":"squareyards.com"},{"name":"Vertex Viraat","locality":"Miyapur","builder":"Vertex Homes","floors":"30","phase":"Under Construction","flats":"1440","source":"squareyards.com"},{"name":"Deevyashakti Amara","locality":"Rajendra Nagar","builder":"Deevyashakti Realty","floors":"9","phase":"Under Construction","flats":"426","source":"nobroker.in"},{"name":"PBEL City Lakeside","locality":"Peeramcheruvu","builder":"Incor Group","floors":"30","phase":"Ready to Move","flats":"271","source":"indis.co.in"},{"name":"Lanco Hills Apartments","locality":"Manikonda","builder":"Lanco Hills","floors":"35","phase":"Ready to Move","flats":"1780","source":"99acres.com"},{"name":"Manjeera Diamond Towers","locality":"Gopanpally","builder":"Manjeera Constructions","floors":"9","phase":"Ready to Move","flats":"1021","source":"squareyards.com"},{"name":"Prajay Megapolis","locality":"Kukatpally","builder":"Prajay Engineers","floors":"19","phase":"Ready to Move","flats":"3048","source":"99acres.com"},{"name":"Pacifica Hillcrest","locality":"Nanakramguda","builder":"Pacifica Companies","floors":"18-22","phase":"Under Construction","flats":"2528","source":"pacificacompanies.co.in"},{"name":"NSL Nakshatra","locality":"Kukatpally","builder":"NSL Infratech","floors":"40","phase":"Under Construction","flats":"301","source":"99acres.com"},{"name":"Vazhraa Pushpak","locality":"Nizampet","builder":"Vazhraa Nirmaan","floors":"9","phase":"Ready to Move","flats":"438","source":"squareyards.com"},{"name":"Janapriya Nile Valley","locality":"Madinaguda","builder":"Janapriya Engineers Syndicate","floors":"10","phase":"Under Construction","flats":"2400","source":"nobroker.in"},{"name":"Janapriya Metropolis","locality":"Moti Nagar","builder":"Janapriya Engineers Syndicate","floors":"14","phase":"Ready to Move","flats":"1160","source":"nobroker.in"}];
+
+const PHASES = [
+  { key:"Ready to Move",         short:"Ready to Move",    varc:"--ph-rtm" },
+  { key:"Under Construction",    short:"Under Construction",varc:"--ph-uc" },
+  { key:"Completed",             short:"Completed",        varc:"--ph-comp" },
+  { key:"New Launch/Pre-launch", short:"New Launch",       varc:"--ph-nl" },
+];
+const phaseColor = k => { const p = PHASES.find(p=>p.key===k); return p ? getComputedStyle(document.documentElement).getPropertyValue(p.varc).trim() : "var(--muted)"; };
+const nf = new Intl.NumberFormat("en-IN");
+const maxFloor = f => { if(!f||f==="NA") return null; const parts=String(f).split("-").map(x=>parseInt(x,10)).filter(n=>!isNaN(n)); return parts.length?Math.max(...parts):null; };
+const flatsNum = f => { const n=parseInt(f,10); return isNaN(n)?null:n; };
+
+/* ---------- KPIs ---------- */
+(function(){
+  const builders = new Set(DATA.map(d=>d.builder)).size;
+  const localities = new Set(DATA.map(d=>d.locality)).size;
+  const totalUnits = DATA.reduce((s,d)=> s + (flatsNum(d.flats)||0), 0);
+  const uc = DATA.filter(d=>d.phase==="Under Construction").length;
+  const rtm = DATA.filter(d=>d.phase==="Ready to Move").length;
+  const tiles = [
+    { label:"Communities", val:nf.format(DATA.length), foot:"Verified highrise gated" },
+    { label:"Developers", val:builders, foot:"Distinct builders" },
+    { label:"Localities", val:localities, foot:"Across Greater Hyderabad" },
+    { label:"Apartments tracked", val:nf.format(totalUnits), foot:"Total units in dataset" },
+    { label:"Under construction", val:uc, foot:"Live pipeline", dot:"--ph-uc" },
+    { label:"Ready to move", val:rtm, foot:"Available now", dot:"--ph-rtm" },
+  ];
+  document.getElementById("kpis").innerHTML = tiles.map(t=>`
+    <div class="kpi">
+      <div class="k-label">${t.label}</div>
+      <div class="k-val tnum">${t.val}</div>
+      <div class="k-foot">${t.dot?`<span class="k-dot" style="background:var(${t.dot})"></span>`:""}${t.foot}</div>
+    </div>`).join("");
+})();
+
+/* ---------- Phase stacked bar ---------- */
+(function(){
+  const total = DATA.length;
+  const counts = PHASES.map(p=>({...p, n:DATA.filter(d=>d.phase===p.key).length}));
+  document.getElementById("phasebar").innerHTML = counts.map(c=>{
+    const pct = (c.n/total*100);
+    return `<div class="phaseseg" style="width:${pct}%;background:var(${c.varc})"
+      data-tip="${c.short}|${c.n} communities · ${pct.toFixed(0)}%">${pct>7?c.n:""}</div>`;
+  }).join("");
+  document.getElementById("phaseLegend").innerHTML = counts.map(c=>`
+    <div class="pl-item">
+      <span class="pl-sw" style="background:var(${c.varc})"></span>
+      <span class="pl-name">${c.short}</span>
+      <span class="pl-meta tnum">${c.n} · ${(c.n/total*100).toFixed(0)}%</span>
+    </div>`).join("");
+})();
+
+/* ---------- Bar list renderer ---------- */
+function renderBars(elId, rows, unit){
+  const max = Math.max(...rows.map(r=>r.value));
+  document.getElementById(elId).innerHTML = rows.map(r=>`
+    <div class="brow" data-tip="${r.label}${r.sub?" — "+r.sub:""}|${nf.format(r.value)} ${unit}">
+      <span class="blabel" title="${r.label}">${r.label}</span>
+      <span class="btrack"><span class="bfill" style="width:${Math.max(3,r.value/max*100)}%"></span></span>
+      <span class="bval tnum">${nf.format(r.value)}<span class="bunit"> ${r.unit||""}</span></span>
+    </div>`).join("");
+}
+function topCounts(field, n){
+  const m = {};
+  DATA.forEach(d=>{ m[d[field]] = (m[d[field]]||0)+1; });
+  return Object.entries(m).map(([k,v])=>({label:k,value:v})).sort((a,b)=>b.value-a.value).slice(0,n);
+}
+renderBars("builderChart", topCounts("builder",10), "communities");
+renderBars("localityChart", topCounts("locality",10), "communities");
+renderBars("tallestChart",
+  DATA.map(d=>({label:d.name, sub:d.locality, value:maxFloor(d.floors), unit:"fl"}))
+      .filter(r=>r.value!=null).sort((a,b)=>b.value-a.value).slice(0,10), "floors");
+renderBars("largestChart",
+  DATA.map(d=>({label:d.name, sub:d.locality, value:flatsNum(d.flats), unit:"units"}))
+      .filter(r=>r.value!=null).sort((a,b)=>b.value-a.value).slice(0,10), "units");
+
+/* ---------- Table ---------- */
+const COLS = [
+  { key:"name", label:"Community", type:"str" },
+  { key:"locality", label:"Locality", type:"str" },
+  { key:"builder", label:"Builder", type:"str" },
+  { key:"floors", label:"Floors", type:"num", right:true },
+  { key:"phase", label:"Phase", type:"phase" },
+  { key:"flats", label:"Units", type:"num", right:true },
+  { key:"source", label:"Source", type:"src" },
+];
+let sortKey="flats", sortDir=-1, search="", activePhases=new Set();
+
+document.getElementById("theadRow").innerHTML = COLS.map(c=>
+  `<th data-key="${c.key}" class="${c.right?"right":""}">${c.label}<span class="arrow" data-arrow="${c.key}"></span></th>`).join("");
+
+document.getElementById("phaseChips").innerHTML = PHASES.map(p=>
+  `<button class="chip" data-phase="${p.key}" aria-pressed="false">
+     <span class="c-dot" style="background:var(${p.varc})"></span>${p.short}</button>`).join("");
+
+function sortVal(d,key,type){
+  if(type==="num") return key==="floors" ? (maxFloor(d.floors)??-1) : (flatsNum(d.flats)??-1);
+  return String(d[key]).toLowerCase();
+}
+function renderTable(){
+  let rows = DATA.filter(d=>{
+    const t=(d.name+" "+d.builder+" "+d.locality).toLowerCase();
+    const okS = !search || t.includes(search);
+    const okP = activePhases.size===0 || activePhases.has(d.phase);
+    return okS && okP;
+  });
+  rows.sort((a,b)=>{
+    const va=sortVal(a,sortKey, COLS.find(c=>c.key===sortKey).type),
+          vb=sortVal(b,sortKey, COLS.find(c=>c.key===sortKey).type);
+    if(va<vb) return -1*sortDir; if(va>vb) return 1*sortDir; return 0;
+  });
+  document.getElementById("tbody").innerHTML = rows.map(d=>`
+    <tr>
+      <td class="cname">${d.name}</td>
+      <td class="cloc">${d.locality}</td>
+      <td class="cbuilder">${d.builder}</td>
+      <td class="right tnum">${d.floors==="NA"?'<span style="color:var(--muted)">—</span>':d.floors}</td>
+      <td><span class="pill"><span class="p-dot" style="background:${phaseColor(d.phase)}"></span>${d.phase.replace("/Pre-launch","")}</span></td>
+      <td class="right tnum">${flatsNum(d.flats)!=null?nf.format(flatsNum(d.flats)):"—"}</td>
+      <td class="csource">${d.source}</td>
+    </tr>`).join("");
+  document.getElementById("countNote").textContent = `Showing ${rows.length} of ${DATA.length}`;
+  COLS.forEach(c=>{
+    const arrow=document.querySelector(`[data-arrow="${c.key}"]`);
+    const th=document.querySelector(`th[data-key="${c.key}"]`);
+    if(c.key===sortKey){ th.classList.add("sorted"); arrow.textContent = sortDir===1?"▲":"▼"; }
+    else { th.classList.remove("sorted"); arrow.textContent=""; }
+  });
+}
+document.querySelectorAll("th[data-key]").forEach(th=>{
+  th.addEventListener("click", ()=>{
+    const k=th.dataset.key;
+    if(k===sortKey) sortDir*=-1;
+    else { sortKey=k; sortDir = COLS.find(c=>c.key===k).type==="num" ? -1 : 1; }
+    renderTable();
+  });
+});
+document.getElementById("searchInput").addEventListener("input", e=>{ search=e.target.value.trim().toLowerCase(); renderTable(); });
+document.querySelectorAll(".chip[data-phase]").forEach(ch=>{
+  ch.addEventListener("click", ()=>{
+    const p=ch.dataset.phase, on=ch.getAttribute("aria-pressed")==="true";
+    ch.setAttribute("aria-pressed", String(!on));
+    if(on) activePhases.delete(p); else activePhases.add(p);
+    renderTable();
+  });
+});
+renderTable();
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById("tip");
+document.addEventListener("mouseover", e=>{
+  const el=e.target.closest("[data-tip]"); if(!el) return;
+  const [title,sub]=el.dataset.tip.split("|");
+  tip.innerHTML = `<div>${title}</div>${sub?`<div class="t-sub">${sub}</div>`:""}`;
+  tip.style.opacity="1";
+});
+document.addEventListener("mousemove", e=>{
+  if(tip.style.opacity!=="1") return;
+  const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-10);
+  tip.style.left=x+"px"; tip.style.top=(e.clientY+16)+"px";
+});
+document.addEventListener("mouseout", e=>{ if(e.target.closest("[data-tip]")) tip.style.opacity="0"; });
+
+/* ---------- Theme toggle ---------- */
+const root=document.documentElement, tIcon=document.getElementById("themeIcon"), tTxt=document.getElementById("themeTxt");
+function applyTheme(t){
+  root.setAttribute("data-theme", t);
+  tIcon.textContent = t==="dark" ? "☾" : "☀";
+  tTxt.textContent = t==="dark" ? "Dark" : "Light";
+  // re-render color-dependent bits so var() reads pick up new theme
+  renderTable();
+}
+document.getElementById("themeBtn").addEventListener("click", ()=>{
+  const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  applyTheme(cur==="dark"?"light":"dark");
+});
+(function(){
+  const t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light";
+  tIcon.textContent = t==="dark" ? "☾" : "☀"; tTxt.textContent = t==="dark"?"Dark":"Light";
+})();
+</script>
